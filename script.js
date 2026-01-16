@@ -12,7 +12,8 @@ function searchWord() {
         return;
     }
     resultDiv.innerHTML = "Loading...";
-    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
+     fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
+    
         .then(res => {
             if (!res.ok) {
                 throw new Error("Word not found");
@@ -20,6 +21,7 @@ function searchWord() {
             return res.json();
         })
         .then(data => {
+            console.log(data)
             const entry = data[0];
             const meaning = entry.meanings[0];
             const definition = meaning.definitions[0];
@@ -34,7 +36,7 @@ function searchWord() {
             `;
             if (audio) {
                 const audioBtn = document.createElement("button");
-                audioBtn.textContent = "🔊 Play Audio";
+                audioBtn.textContent = " Play Audio";
                 audioBtn.className = "audio-btn";
                 const audioElement = new Audio(audio);
                 audioBtn.onclick = () => audioElement.play();
@@ -43,8 +45,7 @@ function searchWord() {
         })
         .catch(() => {
             resultDiv.innerHTML = `
-                <p class="error">Word not found. Please try another word.</p>
-                
+                <p class="error">Word not found. Please try another word.</p>                
             `;
         });
 }
